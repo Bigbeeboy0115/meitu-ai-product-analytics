@@ -1,0 +1,8 @@
+﻿"step_order","event_name","step_name","users","step_conversion_rate"
+"1","app_open","打开 App","1114","1"
+"2","video_import","导入视频","998","0.8959"
+"3","feature_select","选择功能","998","1"
+"4","ai_preview_success","AI 预览成功","679","0.6804"
+"5","export_success","导出成功","800","1.1782"
+"6","paywall_view","会员页曝光","208","0.26"
+"7","subscribe_success","订阅成功","13","0.0625"

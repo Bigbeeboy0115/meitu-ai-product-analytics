@@ -1,0 +1,473 @@
+﻿{
+  "dailyMetrics": [
+    {
+        "event_date":  "2026-05-20",
+        "dau":  65,
+        "new_users":  78,
+        "import_users":  46,
+        "ai_feature_users":  6,
+        "ai_usage_rate":  0.0923,
+        "export_success_users":  24,
+        "export_success_rate":  0.5217,
+        "paywall_users":  1,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-21",
+        "dau":  77,
+        "new_users":  63,
+        "import_users":  49,
+        "ai_feature_users":  8,
+        "ai_usage_rate":  0.1039,
+        "export_success_users":  31,
+        "export_success_rate":  0.6327,
+        "paywall_users":  0,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-22",
+        "dau":  113,
+        "new_users":  64,
+        "import_users":  85,
+        "ai_feature_users":  21,
+        "ai_usage_rate":  0.1858,
+        "export_success_users":  45,
+        "export_success_rate":  0.5294,
+        "paywall_users":  4,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-23",
+        "dau":  128,
+        "new_users":  65,
+        "import_users":  93,
+        "ai_feature_users":  22,
+        "ai_usage_rate":  0.1719,
+        "export_success_users":  52,
+        "export_success_rate":  0.5591,
+        "paywall_users":  2,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.5
+    },
+    {
+        "event_date":  "2026-05-24",
+        "dau":  128,
+        "new_users":  55,
+        "import_users":  93,
+        "ai_feature_users":  21,
+        "ai_usage_rate":  0.1641,
+        "export_success_users":  61,
+        "export_success_rate":  0.6559,
+        "paywall_users":  5,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-25",
+        "dau":  174,
+        "new_users":  61,
+        "import_users":  122,
+        "ai_feature_users":  18,
+        "ai_usage_rate":  0.1034,
+        "export_success_users":  71,
+        "export_success_rate":  0.582,
+        "paywall_users":  4,
+        "paid_users":  2,
+        "paywall_paid_rate":  0.5
+    },
+    {
+        "event_date":  "2026-05-26",
+        "dau":  171,
+        "new_users":  70,
+        "import_users":  131,
+        "ai_feature_users":  24,
+        "ai_usage_rate":  0.1404,
+        "export_success_users":  84,
+        "export_success_rate":  0.6412,
+        "paywall_users":  4,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-27",
+        "dau":  167,
+        "new_users":  47,
+        "import_users":  122,
+        "ai_feature_users":  30,
+        "ai_usage_rate":  0.1796,
+        "export_success_users":  84,
+        "export_success_rate":  0.6885,
+        "paywall_users":  2,
+        "paid_users":  2,
+        "paywall_paid_rate":  1
+    },
+    {
+        "event_date":  "2026-05-28",
+        "dau":  183,
+        "new_users":  71,
+        "import_users":  137,
+        "ai_feature_users":  29,
+        "ai_usage_rate":  0.1585,
+        "export_success_users":  78,
+        "export_success_rate":  0.5693,
+        "paywall_users":  12,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.0833
+    },
+    {
+        "event_date":  "2026-05-29",
+        "dau":  247,
+        "new_users":  73,
+        "import_users":  178,
+        "ai_feature_users":  103,
+        "ai_usage_rate":  0.417,
+        "export_success_users":  105,
+        "export_success_rate":  0.5899,
+        "paywall_users":  15,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-30",
+        "dau":  238,
+        "new_users":  62,
+        "import_users":  183,
+        "ai_feature_users":  107,
+        "ai_usage_rate":  0.4496,
+        "export_success_users":  121,
+        "export_success_rate":  0.6612,
+        "paywall_users":  25,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-31",
+        "dau":  254,
+        "new_users":  70,
+        "import_users":  184,
+        "ai_feature_users":  98,
+        "ai_usage_rate":  0.3858,
+        "export_success_users":  108,
+        "export_success_rate":  0.587,
+        "paywall_users":  15,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-06-01",
+        "dau":  271,
+        "new_users":  64,
+        "import_users":  203,
+        "ai_feature_users":  98,
+        "ai_usage_rate":  0.3616,
+        "export_success_users":  143,
+        "export_success_rate":  0.7044,
+        "paywall_users":  19,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.0526
+    },
+    {
+        "event_date":  "2026-06-02",
+        "dau":  324,
+        "new_users":  60,
+        "import_users":  227,
+        "ai_feature_users":  115,
+        "ai_usage_rate":  0.3549,
+        "export_success_users":  138,
+        "export_success_rate":  0.6079,
+        "paywall_users":  23,
+        "paid_users":  2,
+        "paywall_paid_rate":  0.087
+    },
+    {
+        "event_date":  "2026-06-03",
+        "dau":  305,
+        "new_users":  60,
+        "import_users":  226,
+        "ai_feature_users":  124,
+        "ai_usage_rate":  0.4066,
+        "export_success_users":  101,
+        "export_success_rate":  0.4469,
+        "paywall_users":  17,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.0588
+    },
+    {
+        "event_date":  "2026-06-04",
+        "dau":  291,
+        "new_users":  55,
+        "import_users":  221,
+        "ai_feature_users":  117,
+        "ai_usage_rate":  0.4021,
+        "export_success_users":  143,
+        "export_success_rate":  0.6471,
+        "paywall_users":  25,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-06-05",
+        "dau":  314,
+        "new_users":  61,
+        "import_users":  237,
+        "ai_feature_users":  118,
+        "ai_usage_rate":  0.3758,
+        "export_success_users":  153,
+        "export_success_rate":  0.6456,
+        "paywall_users":  28,
+        "paid_users":  2,
+        "paywall_paid_rate":  0.0714
+    },
+    {
+        "event_date":  "2026-06-06",
+        "dau":  351,
+        "new_users":  44,
+        "import_users":  273,
+        "ai_feature_users":  148,
+        "ai_usage_rate":  0.4217,
+        "export_success_users":  164,
+        "export_success_rate":  0.6007,
+        "paywall_users":  38,
+        "paid_users":  3,
+        "paywall_paid_rate":  0.0789
+    },
+    {
+        "event_date":  "2026-06-07",
+        "dau":  350,
+        "new_users":  77,
+        "import_users":  261,
+        "ai_feature_users":  127,
+        "ai_usage_rate":  0.3629,
+        "export_success_users":  153,
+        "export_success_rate":  0.5862,
+        "paywall_users":  21,
+        "paid_users":  4,
+        "paywall_paid_rate":  0.1905
+    }
+],
+  "funnelSteps": [
+    {
+        "step_order":  1,
+        "event_name":  "app_open",
+        "step_name":  "打开 App",
+        "users":  1114,
+        "step_conversion_rate":  1
+    },
+    {
+        "step_order":  2,
+        "event_name":  "video_import",
+        "step_name":  "导入视频",
+        "users":  998,
+        "step_conversion_rate":  0.8959
+    },
+    {
+        "step_order":  3,
+        "event_name":  "feature_select",
+        "step_name":  "选择功能",
+        "users":  998,
+        "step_conversion_rate":  1
+    },
+    {
+        "step_order":  4,
+        "event_name":  "ai_preview_success",
+        "step_name":  "AI 预览成功",
+        "users":  679,
+        "step_conversion_rate":  0.6804
+    },
+    {
+        "step_order":  5,
+        "event_name":  "export_success",
+        "step_name":  "导出成功",
+        "users":  800,
+        "step_conversion_rate":  1.1782
+    },
+    {
+        "step_order":  6,
+        "event_name":  "paywall_view",
+        "step_name":  "会员页曝光",
+        "users":  208,
+        "step_conversion_rate":  0.26
+    },
+    {
+        "step_order":  7,
+        "event_name":  "subscribe_success",
+        "step_name":  "订阅成功",
+        "users":  13,
+        "step_conversion_rate":  0.0625
+    }
+],
+  "segmentMetrics": [
+    {
+        "segment":  "creator",
+        "users":  216,
+        "active_after_launch":  210,
+        "ai_preview_users":  175,
+        "paid_users":  7,
+        "ai_penetration":  0.8333,
+        "paid_rate":  0.0333
+    },
+    {
+        "segment":  "student",
+        "users":  290,
+        "active_after_launch":  273,
+        "ai_preview_users":  158,
+        "paid_users":  3,
+        "ai_penetration":  0.5788,
+        "paid_rate":  0.011
+    },
+    {
+        "segment":  "casual",
+        "users":  694,
+        "active_after_launch":  631,
+        "ai_preview_users":  346,
+        "paid_users":  3,
+        "ai_penetration":  0.5483,
+        "paid_rate":  0.0048
+    }
+],
+  "anomalyRows": [
+    {
+        "event_date":  "2026-05-20",
+        "export_success_rate":  0.5217,
+        "recent_baseline":  0.5217,
+        "delta":  0,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-21",
+        "export_success_rate":  0.6327,
+        "recent_baseline":  0.5217,
+        "delta":  0.111,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-22",
+        "export_success_rate":  0.5294,
+        "recent_baseline":  0.5772,
+        "delta":  -0.0478,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-23",
+        "export_success_rate":  0.5591,
+        "recent_baseline":  0.5613,
+        "delta":  -0.0022,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-24",
+        "export_success_rate":  0.6559,
+        "recent_baseline":  0.5737,
+        "delta":  0.0822,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-25",
+        "export_success_rate":  0.582,
+        "recent_baseline":  0.5815,
+        "delta":  0.0005,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-26",
+        "export_success_rate":  0.6412,
+        "recent_baseline":  0.599,
+        "delta":  0.0422,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-27",
+        "export_success_rate":  0.6885,
+        "recent_baseline":  0.6264,
+        "delta":  0.0621,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-28",
+        "export_success_rate":  0.5693,
+        "recent_baseline":  0.6372,
+        "delta":  -0.0679,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-29",
+        "export_success_rate":  0.5899,
+        "recent_baseline":  0.633,
+        "delta":  -0.0431,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-30",
+        "export_success_rate":  0.6612,
+        "recent_baseline":  0.6159,
+        "delta":  0.0453,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-31",
+        "export_success_rate":  0.587,
+        "recent_baseline":  0.6068,
+        "delta":  -0.0198,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-01",
+        "export_success_rate":  0.7044,
+        "recent_baseline":  0.6127,
+        "delta":  0.0917,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-02",
+        "export_success_rate":  0.6079,
+        "recent_baseline":  0.6509,
+        "delta":  -0.043,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-03",
+        "export_success_rate":  0.4469,
+        "recent_baseline":  0.6331,
+        "delta":  -0.1862,
+        "diagnosis":  "AI preview success stayed acceptable, but export success dropped; likely render/export stability issue after AI result."
+    },
+    {
+        "event_date":  "2026-06-04",
+        "export_success_rate":  0.6471,
+        "recent_baseline":  0.5864,
+        "delta":  0.0607,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-05",
+        "export_success_rate":  0.6456,
+        "recent_baseline":  0.5673,
+        "delta":  0.0783,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-06",
+        "export_success_rate":  0.6007,
+        "recent_baseline":  0.5799,
+        "delta":  0.0208,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-07",
+        "export_success_rate":  0.5862,
+        "recent_baseline":  0.6311,
+        "delta":  -0.0449,
+        "diagnosis":  "Normal"
+    }
+],
+  "summary": {
+    "launchDate": "2026-05-29",
+    "dauLatest": 350,
+    "aiUsageLatest": 0.3629,
+    "exportLatest": 0.5862,
+    "paywallPaidLatest": 0.1905
+  }
+}

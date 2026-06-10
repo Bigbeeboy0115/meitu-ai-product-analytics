@@ -1,0 +1,660 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美图 AI 影像产品数据看板</title>
+  <style>
+    :root { --ink:#172033; --muted:#667085; --soft:#98a2b3; --line:#d9e2ec; --teal:#0f766e; --teal-soft:#d9f3ee; --rose:#be123c; --rose-soft:#ffe4e6; --amber:#b7791f; --amber-soft:#fef3c7; --blue:#2563eb; --blue-soft:#dbeafe; --bg:#f4f7fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+    header { padding:24px 32px 18px; background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%); border-bottom:1px solid var(--line); }
+    h1 { margin:0 0 6px; font-size:24px; letter-spacing:0; }
+    p { margin:0; color:var(--muted); line-height:1.6; }
+    main { padding:24px 32px 40px; display:grid; gap:20px; }
+    .kpis { display:grid; grid-template-columns: repeat(5, minmax(140px, 1fr)); gap:14px; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; min-height:110px; box-shadow:0 8px 22px rgba(16,24,40,.04); }
+    .kpi span { display:block; color:var(--muted); font-size:13px; }
+    .kpi strong { display:block; font-size:28px; margin:10px 0 4px; }
+    .grid { display:grid; grid-template-columns: 1.2fr .8fr; gap:20px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; box-shadow:0 8px 22px rgba(16,24,40,.04); }
+    .section-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:14px; }
+    h2 { margin:0; font-size:17px; }
+    .section-head p { font-size:12px; color:var(--muted); }
+    canvas { display:block; width:100%; height:auto; border:1px solid #eef2f6; border-radius:8px; background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%); }
+    .trend-canvas { aspect-ratio: 5 / 2; }
+    .funnel-canvas { aspect-ratio: 13 / 9; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { border-bottom:1px solid #eef2f6; padding:10px 8px; text-align:left; }
+    th { color:#475467; background:#f8fafc; }
+    .alert { color:var(--rose); font-weight:700; }
+    .note { padding:12px 14px; background:#f8fafc; border-left:4px solid var(--teal); line-height:1.7; color:#344054; }
+    @media (max-width: 980px) { .kpis, .grid { grid-template-columns:1fr; } header, main { padding-left:18px; padding-right:18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI 影像产品会员转化与留存看板</h1>
+    <p>场景：Wink / 美图秀秀类 AI 视频增强功能。数据为模拟埋点数据，用于展示数据分析作品集。</p>
+  </header>
+  <main>
+    <div class="kpis">
+      <div class="kpi"><span>最新 DAU</span><strong id="dau"></strong><p>日常活跃健康度</p></div>
+      <div class="kpi"><span>新增用户</span><strong id="newUsers"></strong><p>拉新规模</p></div>
+      <div class="kpi"><span>AI 使用率</span><strong id="aiRate"></strong><p>AI 功能渗透</p></div>
+      <div class="kpi"><span>导出成功率</span><strong id="exportRate"></strong><p>核心价值闭环</p></div>
+      <div class="kpi"><span>会员转化率</span><strong id="paidRate"></strong><p>商业化效率</p></div>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="section-head"><div><h2>日常趋势监控</h2><p>AI 渗透、导出闭环与会员转化的每日变化</p></div></div>
+        <canvas id="trend" class="trend-canvas" width="900" height="360"></canvas>
+      </section>
+      <section>
+        <div class="section-head"><div><h2>AI 功能转化漏斗</h2><p>上线后用户从打开到订阅的关键路径</p></div></div>
+        <canvas id="funnel" class="funnel-canvas" width="520" height="360"></canvas>
+      </section>
+    </div>
+    <div class="grid">
+      <section><h2>用户分群对比</h2><table id="segments"></table></section>
+      <section><h2>异常诊断</h2><table id="anomaly"></table></section>
+    </div>
+    <section><h2>业务动作建议</h2><div class="note">优先排查 2026-06-03 导出/渲染链路异常；对多次 AI 预览并完成导出的创作者用户触发会员权益；强会员提示放在导出阶段，预览阶段保持轻提示。</div></section>
+  </main>
+  <script>
+    const data = {
+  "dailyMetrics": [
+    {
+        "event_date":  "2026-05-20",
+        "dau":  65,
+        "new_users":  78,
+        "import_users":  46,
+        "ai_feature_users":  6,
+        "ai_usage_rate":  0.0923,
+        "export_success_users":  24,
+        "export_success_rate":  0.5217,
+        "paywall_users":  1,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-21",
+        "dau":  77,
+        "new_users":  63,
+        "import_users":  49,
+        "ai_feature_users":  8,
+        "ai_usage_rate":  0.1039,
+        "export_success_users":  31,
+        "export_success_rate":  0.6327,
+        "paywall_users":  0,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-22",
+        "dau":  113,
+        "new_users":  64,
+        "import_users":  85,
+        "ai_feature_users":  21,
+        "ai_usage_rate":  0.1858,
+        "export_success_users":  45,
+        "export_success_rate":  0.5294,
+        "paywall_users":  4,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-23",
+        "dau":  128,
+        "new_users":  65,
+        "import_users":  93,
+        "ai_feature_users":  22,
+        "ai_usage_rate":  0.1719,
+        "export_success_users":  52,
+        "export_success_rate":  0.5591,
+        "paywall_users":  2,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.5
+    },
+    {
+        "event_date":  "2026-05-24",
+        "dau":  128,
+        "new_users":  55,
+        "import_users":  93,
+        "ai_feature_users":  21,
+        "ai_usage_rate":  0.1641,
+        "export_success_users":  61,
+        "export_success_rate":  0.6559,
+        "paywall_users":  5,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-25",
+        "dau":  174,
+        "new_users":  61,
+        "import_users":  122,
+        "ai_feature_users":  18,
+        "ai_usage_rate":  0.1034,
+        "export_success_users":  71,
+        "export_success_rate":  0.582,
+        "paywall_users":  4,
+        "paid_users":  2,
+        "paywall_paid_rate":  0.5
+    },
+    {
+        "event_date":  "2026-05-26",
+        "dau":  171,
+        "new_users":  70,
+        "import_users":  131,
+        "ai_feature_users":  24,
+        "ai_usage_rate":  0.1404,
+        "export_success_users":  84,
+        "export_success_rate":  0.6412,
+        "paywall_users":  4,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-27",
+        "dau":  167,
+        "new_users":  47,
+        "import_users":  122,
+        "ai_feature_users":  30,
+        "ai_usage_rate":  0.1796,
+        "export_success_users":  84,
+        "export_success_rate":  0.6885,
+        "paywall_users":  2,
+        "paid_users":  2,
+        "paywall_paid_rate":  1
+    },
+    {
+        "event_date":  "2026-05-28",
+        "dau":  183,
+        "new_users":  71,
+        "import_users":  137,
+        "ai_feature_users":  29,
+        "ai_usage_rate":  0.1585,
+        "export_success_users":  78,
+        "export_success_rate":  0.5693,
+        "paywall_users":  12,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.0833
+    },
+    {
+        "event_date":  "2026-05-29",
+        "dau":  247,
+        "new_users":  73,
+        "import_users":  178,
+        "ai_feature_users":  103,
+        "ai_usage_rate":  0.417,
+        "export_success_users":  105,
+        "export_success_rate":  0.5899,
+        "paywall_users":  15,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-30",
+        "dau":  238,
+        "new_users":  62,
+        "import_users":  183,
+        "ai_feature_users":  107,
+        "ai_usage_rate":  0.4496,
+        "export_success_users":  121,
+        "export_success_rate":  0.6612,
+        "paywall_users":  25,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-05-31",
+        "dau":  254,
+        "new_users":  70,
+        "import_users":  184,
+        "ai_feature_users":  98,
+        "ai_usage_rate":  0.3858,
+        "export_success_users":  108,
+        "export_success_rate":  0.587,
+        "paywall_users":  15,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-06-01",
+        "dau":  271,
+        "new_users":  64,
+        "import_users":  203,
+        "ai_feature_users":  98,
+        "ai_usage_rate":  0.3616,
+        "export_success_users":  143,
+        "export_success_rate":  0.7044,
+        "paywall_users":  19,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.0526
+    },
+    {
+        "event_date":  "2026-06-02",
+        "dau":  324,
+        "new_users":  60,
+        "import_users":  227,
+        "ai_feature_users":  115,
+        "ai_usage_rate":  0.3549,
+        "export_success_users":  138,
+        "export_success_rate":  0.6079,
+        "paywall_users":  23,
+        "paid_users":  2,
+        "paywall_paid_rate":  0.087
+    },
+    {
+        "event_date":  "2026-06-03",
+        "dau":  305,
+        "new_users":  60,
+        "import_users":  226,
+        "ai_feature_users":  124,
+        "ai_usage_rate":  0.4066,
+        "export_success_users":  101,
+        "export_success_rate":  0.4469,
+        "paywall_users":  17,
+        "paid_users":  1,
+        "paywall_paid_rate":  0.0588
+    },
+    {
+        "event_date":  "2026-06-04",
+        "dau":  291,
+        "new_users":  55,
+        "import_users":  221,
+        "ai_feature_users":  117,
+        "ai_usage_rate":  0.4021,
+        "export_success_users":  143,
+        "export_success_rate":  0.6471,
+        "paywall_users":  25,
+        "paid_users":  0,
+        "paywall_paid_rate":  0
+    },
+    {
+        "event_date":  "2026-06-05",
+        "dau":  314,
+        "new_users":  61,
+        "import_users":  237,
+        "ai_feature_users":  118,
+        "ai_usage_rate":  0.3758,
+        "export_success_users":  153,
+        "export_success_rate":  0.6456,
+        "paywall_users":  28,
+        "paid_users":  2,
+        "paywall_paid_rate":  0.0714
+    },
+    {
+        "event_date":  "2026-06-06",
+        "dau":  351,
+        "new_users":  44,
+        "import_users":  273,
+        "ai_feature_users":  148,
+        "ai_usage_rate":  0.4217,
+        "export_success_users":  164,
+        "export_success_rate":  0.6007,
+        "paywall_users":  38,
+        "paid_users":  3,
+        "paywall_paid_rate":  0.0789
+    },
+    {
+        "event_date":  "2026-06-07",
+        "dau":  350,
+        "new_users":  77,
+        "import_users":  261,
+        "ai_feature_users":  127,
+        "ai_usage_rate":  0.3629,
+        "export_success_users":  153,
+        "export_success_rate":  0.5862,
+        "paywall_users":  21,
+        "paid_users":  4,
+        "paywall_paid_rate":  0.1905
+    }
+],
+  "funnelSteps": [
+    {
+        "step_order":  1,
+        "event_name":  "app_open",
+        "step_name":  "打开 App",
+        "users":  1114,
+        "step_conversion_rate":  1
+    },
+    {
+        "step_order":  2,
+        "event_name":  "video_import",
+        "step_name":  "导入视频",
+        "users":  998,
+        "step_conversion_rate":  0.8959
+    },
+    {
+        "step_order":  3,
+        "event_name":  "feature_select",
+        "step_name":  "选择功能",
+        "users":  998,
+        "step_conversion_rate":  1
+    },
+    {
+        "step_order":  4,
+        "event_name":  "ai_preview_success",
+        "step_name":  "AI 预览成功",
+        "users":  679,
+        "step_conversion_rate":  0.6804
+    },
+    {
+        "step_order":  5,
+        "event_name":  "export_success",
+        "step_name":  "导出成功",
+        "users":  800,
+        "step_conversion_rate":  1.1782
+    },
+    {
+        "step_order":  6,
+        "event_name":  "paywall_view",
+        "step_name":  "会员页曝光",
+        "users":  208,
+        "step_conversion_rate":  0.26
+    },
+    {
+        "step_order":  7,
+        "event_name":  "subscribe_success",
+        "step_name":  "订阅成功",
+        "users":  13,
+        "step_conversion_rate":  0.0625
+    }
+],
+  "segmentMetrics": [
+    {
+        "segment":  "creator",
+        "users":  216,
+        "active_after_launch":  210,
+        "ai_preview_users":  175,
+        "paid_users":  7,
+        "ai_penetration":  0.8333,
+        "paid_rate":  0.0333
+    },
+    {
+        "segment":  "student",
+        "users":  290,
+        "active_after_launch":  273,
+        "ai_preview_users":  158,
+        "paid_users":  3,
+        "ai_penetration":  0.5788,
+        "paid_rate":  0.011
+    },
+    {
+        "segment":  "casual",
+        "users":  694,
+        "active_after_launch":  631,
+        "ai_preview_users":  346,
+        "paid_users":  3,
+        "ai_penetration":  0.5483,
+        "paid_rate":  0.0048
+    }
+],
+  "anomalyRows": [
+    {
+        "event_date":  "2026-05-20",
+        "export_success_rate":  0.5217,
+        "recent_baseline":  0.5217,
+        "delta":  0,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-21",
+        "export_success_rate":  0.6327,
+        "recent_baseline":  0.5217,
+        "delta":  0.111,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-22",
+        "export_success_rate":  0.5294,
+        "recent_baseline":  0.5772,
+        "delta":  -0.0478,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-23",
+        "export_success_rate":  0.5591,
+        "recent_baseline":  0.5613,
+        "delta":  -0.0022,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-24",
+        "export_success_rate":  0.6559,
+        "recent_baseline":  0.5737,
+        "delta":  0.0822,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-25",
+        "export_success_rate":  0.582,
+        "recent_baseline":  0.5815,
+        "delta":  0.0005,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-26",
+        "export_success_rate":  0.6412,
+        "recent_baseline":  0.599,
+        "delta":  0.0422,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-27",
+        "export_success_rate":  0.6885,
+        "recent_baseline":  0.6264,
+        "delta":  0.0621,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-28",
+        "export_success_rate":  0.5693,
+        "recent_baseline":  0.6372,
+        "delta":  -0.0679,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-29",
+        "export_success_rate":  0.5899,
+        "recent_baseline":  0.633,
+        "delta":  -0.0431,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-30",
+        "export_success_rate":  0.6612,
+        "recent_baseline":  0.6159,
+        "delta":  0.0453,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-05-31",
+        "export_success_rate":  0.587,
+        "recent_baseline":  0.6068,
+        "delta":  -0.0198,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-01",
+        "export_success_rate":  0.7044,
+        "recent_baseline":  0.6127,
+        "delta":  0.0917,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-02",
+        "export_success_rate":  0.6079,
+        "recent_baseline":  0.6509,
+        "delta":  -0.043,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-03",
+        "export_success_rate":  0.4469,
+        "recent_baseline":  0.6331,
+        "delta":  -0.1862,
+        "diagnosis":  "AI preview success stayed acceptable, but export success dropped; likely render/export stability issue after AI result."
+    },
+    {
+        "event_date":  "2026-06-04",
+        "export_success_rate":  0.6471,
+        "recent_baseline":  0.5864,
+        "delta":  0.0607,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-05",
+        "export_success_rate":  0.6456,
+        "recent_baseline":  0.5673,
+        "delta":  0.0783,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-06",
+        "export_success_rate":  0.6007,
+        "recent_baseline":  0.5799,
+        "delta":  0.0208,
+        "diagnosis":  "Normal"
+    },
+    {
+        "event_date":  "2026-06-07",
+        "export_success_rate":  0.5862,
+        "recent_baseline":  0.6311,
+        "delta":  -0.0449,
+        "diagnosis":  "Normal"
+    }
+],
+  "summary": {
+    "launchDate": "2026-05-29",
+    "dauLatest": 350,
+    "aiUsageLatest": 0.3629,
+    "exportLatest": 0.5862,
+    "paywallPaidLatest": 0.1905
+  }
+};
+    const latest = data.dailyMetrics[data.dailyMetrics.length - 1];
+    const pct = v => (v * 100).toFixed(1) + "%";
+    document.getElementById("dau").textContent = latest.dau;
+    document.getElementById("newUsers").textContent = latest.new_users;
+    document.getElementById("aiRate").textContent = pct(latest.ai_usage_rate);
+    document.getElementById("exportRate").textContent = pct(latest.export_success_rate);
+    document.getElementById("paidRate").textContent = pct(latest.paywall_paid_rate);
+    function fitCanvas(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width));
+      const height = Math.max(1, Math.round(rect.height));
+      const targetWidth = Math.round(width * dpr);
+      const targetHeight = Math.round(height * dpr);
+      if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: width, h: height };
+    }
+    function lineChart(canvas, series) {
+      const fitted = fitCanvas(canvas), ctx = fitted.ctx, w = fitted.w, h = fitted.h;
+      const pad = { left: 58, right: 28, top: 46, bottom: 42 };
+      const plotW = w - pad.left - pad.right, plotH = h - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = "12px Microsoft YaHei";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + i * plotH / 4;
+        const label = (80 - i * 20) + "%";
+        ctx.strokeStyle = i === 4 ? "#cbd5e1" : "#e7edf5";
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+        ctx.fillStyle = "#8a94a6"; ctx.textAlign = "right"; ctx.fillText(label, pad.left - 10, y + 4);
+      }
+      const xFor = i => pad.left + i * plotW / (data.dailyMetrics.length - 1);
+      const yRate = v => pad.top + (80 - Math.min(80, Math.max(0, v))) / 80 * plotH;
+      const paid = data.dailyMetrics.map(d => d.paywall_paid_rate * 100);
+      const barW = Math.max(6, plotW / paid.length * .42);
+      paid.forEach((v, i) => {
+        const x = xFor(i) - barW / 2, barH = Math.min(plotH * .28, v / 100 * plotH * .32);
+        ctx.fillStyle = "rgba(190,18,60,.18)";
+        ctx.fillRect(x, pad.top + plotH - barH, barW, barH);
+      });
+      series.forEach(s => {
+        ctx.strokeStyle = s.color; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.lineCap = "round";
+        ctx.beginPath();
+        s.values.forEach((v, i) => { const x = xFor(i), y = yRate(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+        const lastX = xFor(s.values.length - 1), lastY = yRate(s.values.at(-1));
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(lastX, lastY, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.stroke();
+      });
+      ctx.textAlign = "left"; ctx.font = "13px Microsoft YaHei";
+      const legends = [...series, { name:"会员转化率（柱）", color:"#be123c" }];
+      legends.forEach((s, i) => {
+        const x = pad.left + i * 155;
+        ctx.fillStyle = s.color; ctx.fillRect(x, 18, 12, 8);
+        ctx.fillStyle = "#475467"; ctx.fillText(s.name, x + 18, 27);
+      });
+      ctx.fillStyle = "#8a94a6"; ctx.textAlign = "center"; ctx.font = "11px Microsoft YaHei";
+      const first = data.dailyMetrics[0].event_date.slice(5), launch = data.summary.launchDate.slice(5), last = data.dailyMetrics.at(-1).event_date.slice(5);
+      ctx.fillText(first, pad.left, h - 14);
+      ctx.fillText("AI 上线 " + launch, xFor(data.dailyMetrics.findIndex(d => d.event_date === data.summary.launchDate)), h - 14);
+      ctx.fillText(last, w - pad.right, h - 14);
+    }
+    function funnelChart(canvas, rows) {
+      const fitted = fitCanvas(canvas), ctx = fitted.ctx, w = fitted.w, h = fitted.h;
+      const pad = { left: 38, right: 26, top: 28, bottom: 24 };
+      const max = rows[0].users, rowH = 38, gap = 8;
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = "13px Microsoft YaHei";
+      rows.forEach((r, i) => {
+        const y = pad.top + i * (rowH + gap);
+        const ratio = r.users / max;
+        const barMax = w - pad.left - pad.right - 86;
+        const barW = Math.max(8, barMax * ratio);
+        const color = i < 3 ? "#0f766e" : i < 5 ? "#2563eb" : "#b7791f";
+        ctx.fillStyle = "#eef4f8";
+        roundRect(ctx, pad.left, y + 10, barMax, 14, 7); ctx.fill();
+        ctx.fillStyle = color;
+        roundRect(ctx, pad.left, y + 10, barW, 14, 7); ctx.fill();
+        ctx.fillStyle = "#172033"; ctx.textAlign = "left"; ctx.fillText(r.step_name, pad.left, y + 8);
+        ctx.fillStyle = "#667085"; ctx.textAlign = "right"; ctx.fillText(String(r.users), w - pad.right, y + 8);
+        ctx.fillStyle = i === 0 ? "#667085" : color;
+        ctx.font = "12px Microsoft YaHei";
+        ctx.fillText(i === 0 ? "100%" : pct(r.step_conversion_rate), w - pad.right, y + 28);
+        ctx.font = "13px Microsoft YaHei";
+      });
+      ctx.fillStyle = "#8a94a6"; ctx.textAlign = "left"; ctx.font = "12px Microsoft YaHei";
+      ctx.fillText("右侧百分比为相对上一步转化率", pad.left, h - 8);
+    }
+    function roundRect(ctx, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + width, y, x + width, y + height, r);
+      ctx.arcTo(x + width, y + height, x, y + height, r);
+      ctx.arcTo(x, y + height, x, y, r);
+      ctx.arcTo(x, y, x + width, y, r);
+      ctx.closePath();
+    }
+    function renderCharts() {
+      lineChart(document.getElementById("trend"), [
+        { name:"AI 使用率", color:"#0f766e", values:data.dailyMetrics.map(d => d.ai_usage_rate * 100) },
+        { name:"导出成功率", color:"#2563eb", values:data.dailyMetrics.map(d => d.export_success_rate * 100) },
+      ]);
+      funnelChart(document.getElementById("funnel"), data.funnelSteps);
+    }
+    renderCharts();
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderCharts, 120);
+    });
+    document.getElementById("segments").innerHTML = "<tr><th>分群</th><th>活跃</th><th>AI 渗透</th><th>付费率</th></tr>" +
+      data.segmentMetrics.map(r => "<tr><td>" + r.segment + "</td><td>" + r.active_after_launch + "</td><td>" + pct(r.ai_penetration) + "</td><td>" + pct(r.paid_rate) + "</td></tr>").join("");
+    document.getElementById("anomaly").innerHTML = "<tr><th>日期</th><th>导出率</th><th>基线</th><th>诊断</th></tr>" +
+      data.anomalyRows.filter(r => r.diagnosis !== "Normal").map(r => "<tr><td>" + r.event_date + "</td><td class=\"alert\">" + pct(r.export_success_rate) + "</td><td>" + pct(r.recent_baseline) + "</td><td>" + r.diagnosis + "</td></tr>").join("");
+  </script>
+</body>
+</html>
